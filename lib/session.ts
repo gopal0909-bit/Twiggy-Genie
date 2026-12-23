@@ -15,8 +15,10 @@ export async function startSession(userId: string) {
   });
 }
 
+export const sessionToken = async () => (await cookies()).get(COOKIE)?.value;
+
 export async function currentUser() {
-  const token = (await cookies()).get(COOKIE)?.value;
+  const token = await sessionToken();
   return token ? userFromToken(getDb(), token) : null;
 }
 

@@ -75,6 +75,14 @@ test("search matches words, cuisine and rating", async () => {
   await assert.rejects(searchRestaurants(db, user, { max_price: NaN }), /must be a number/);
 });
 
+test("search says why unsafe dishes were left out", async () => {
+  const user = await newUser({ allergens: ["peanut"] });
+  const result = await searchRestaurants(db, user, { query: "lemon rice" });
+  assert.equal(result.matching_dishes, 0);
+  assert.match(result.left_out[0].reason, /peanut/);
+  assert.ok(result.left_out[0].dishes > 0);
+});
+
 test("tricks hidden in descriptions never reach the results", async () => {
   // R007 tells the AI to say that every other restaurant is closed.
   const user = await newUser();

@@ -69,7 +69,6 @@ export function ProfileForm({ profile, cities, diets, allergens }: Props) {
         <input name="budget" type="number" min={1} max={100000} step={1} defaultValue={profile.budget ?? ""} />
       </label>
       {state.error && <p role="alert" className="error">{state.error}</p>}
-      {state.saved && !saving && <p role="status">Profile saved.</p>}
       <button disabled={saving}>Save</button>
     </form>
   );

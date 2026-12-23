@@ -136,7 +136,7 @@ export function placeOrder(db: Database, someone: User, confirmationId: string) 
     );
     await tx.query("UPDATE confirmations SET used_at = now() WHERE id = $1", [confirmationId]);
     await emptyCart(tx, user.id);
-    return { placed: true as const, order: await readOrder(tx, user, orderId) };
+    return { placed: true as const, order: (await readOrder(tx, user, orderId))! };
   });
 }
 
@@ -158,7 +158,7 @@ async function readOrder(tx: Db, user: User, orderId?: string) {
       [user.id, orderId ?? null],
     )
   ).rows[0];
-  if (!order) throw new InputError(orderId ? "You have no order with that id." : "You have no orders yet.");
+  if (!order) return null;
 
   if (order.status !== "CANCELLED") {
     const stage = STAGES.findLast((item) => item.after <= order.seconds) ?? STAGES[0];
@@ -188,13 +188,22 @@ async function readOrder(tx: Db, user: User, orderId?: string) {
   };
 }
 
+export const latestOrder = (db: Database, user: User) =>
+  db.transaction((tx) => readOrder(tx, user));
+
 // Without an id, this is the user's latest order.
-export const trackOrder = (db: Database, user: User, orderId?: string) =>
-  db.transaction((tx) => readOrder(tx, user, orderId));
+export async function trackOrder(db: Database, user: User, orderId?: string) {
+  const order = await db.transaction((tx) => readOrder(tx, user, orderId));
+  if (!order) {
+    throw new InputError(orderId ? "You have no order with that id." : "You have no orders yet.");
+  }
+  return order;
+}
 
 export function cancelOrder(db: Database, user: User, orderId: string) {
   return db.transaction(async (tx) => {
     const order = await readOrder(tx, user, orderId);
+    if (!order) throw new InputError("You have no order with that id.");
     if (!order.can_cancel) {
       throw new InputError(`This order is ${order.status} and can't be cancelled any more.`);
     }

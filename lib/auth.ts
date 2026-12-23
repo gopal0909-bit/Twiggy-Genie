@@ -102,6 +102,13 @@ export async function userFromToken(db: Db, token: string): Promise<User | null>
   return rows[0] ?? null;
 }
 
+// Reads "Authorization: Bearer <token>", which programs and AI apps send.
+export async function userFromHeader(db: Db, request: Request) {
+  const header = request.headers.get("authorization") ?? "";
+  const token = /^Bearer (\S+)$/i.exec(header)?.[1];
+  return token ? userFromToken(db, token) : null;
+}
+
 export async function deleteToken(db: Db, token: string) {
   await db.query("DELETE FROM access_tokens WHERE token_hash = $1", [
     hashToken(token),

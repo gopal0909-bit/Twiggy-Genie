@@ -1,14 +1,13 @@
-import { userFromToken, type User } from "./auth.ts";
+import { userFromHeader, type User } from "./auth.ts";
 import { getDb } from "./db.ts";
 import { InputError } from "./profile.ts";
 import { currentUser } from "./session.ts";
 
 // Programs send "Authorization: Bearer <token>". The website uses its cookie.
 export async function requestUser(request: Request): Promise<User | null> {
-  const header = request.headers.get("authorization");
-  if (header === null) return currentUser();
-  const token = /^Bearer (\S+)$/i.exec(header)?.[1];
-  return token ? userFromToken(getDb(), token) : null;
+  return request.headers.has("authorization")
+    ? userFromHeader(getDb(), request)
+    : currentUser();
 }
 
 // Every API route needs a logged-in user and reports mistakes the same way.

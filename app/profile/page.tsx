@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ALLERGENS, CITIES, DIETS } from "../../lib/profile.ts";
 import { currentUser } from "../../lib/session.ts";
@@ -10,7 +11,9 @@ export default async function ProfilePage() {
   return (
     <main>
       <h1>Your profile</h1>
-      <p>Logged in as {user.email}</p>
+      <p>
+        Logged in as {user.email}. {user.city && <Link href="/">Back to Genie</Link>}
+      </p>
       <ProfileForm
         profile={{
           city: user.city ?? "",

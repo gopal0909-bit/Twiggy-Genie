@@ -8,7 +8,6 @@ import { currentUser, endSession, startSession } from "../lib/session.ts";
 
 export interface FormState {
   error?: string;
-  saved?: boolean;
 }
 
 const text = (form: FormData, name: string) => String(form.get(name) ?? "");
@@ -35,7 +34,7 @@ export async function logInAction(_: FormState, form: FormData): Promise<FormSta
   } catch (error) {
     return toFormState(error);
   }
-  redirect("/profile");
+  redirect("/");
 }
 
 export async function logOutAction() {
@@ -61,5 +60,5 @@ export async function saveProfileAction(_: FormState, form: FormData): Promise<F
   } catch (error) {
     return toFormState(error);
   }
-  return { saved: true };
+  redirect("/"); // the chat page
 }

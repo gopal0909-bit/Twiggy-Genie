@@ -13,3 +13,33 @@ button { padding: 10px; font: inherit; font-weight: 600; color: #fff; background
 button:disabled { opacity: 0.6; }
 button.quiet { color: #222; background: #eee6da; }
 .error { margin: 0; color: #a3150b; }
+
+/* Chat page */
+.shop { display: flex; flex-direction: column; height: 100dvh; max-width: 1040px; margin: 0 auto; padding: 16px; }
+header, nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+header h1 { margin: 0; font-size: 1.4rem; }
+nav form { display: block; margin: 0; padding: 0; background: none; border: 0; }
+a, button.link { color: #8f330c; }
+button.link { padding: 0; font-weight: 400; text-decoration: underline; background: none; }
+.columns { display: grid; grid-template-columns: 1fr 280px; gap: 16px; flex: 1; min-height: 0; margin-top: 12px; }
+.chat, aside section { background: #fff; border: 1px solid #e5ddd0; border-radius: 12px; }
+.chat { display: flex; flex-direction: column; min-height: 0; }
+.messages { flex: 1; padding: 16px; overflow-y: auto; }
+.welcome { display: grid; gap: 8px; justify-items: start; }
+.bubble { width: fit-content; max-width: 85%; margin: 6px 0; padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: #f4eee4; border-radius: 12px; }
+.user .bubble { margin-left: auto; color: #fff; background: #b3400f; }
+.tool { margin: 4px 0; font-size: 0.85rem; color: #5d554a; }
+.tool summary { cursor: pointer; }
+.tool pre { max-height: 240px; padding: 10px; overflow: auto; background: #faf7f2; border-radius: 8px; }
+.composer { grid-template-columns: 1fr auto; margin: 0; padding: 12px; border-width: 1px 0 0; border-radius: 0 0 12px 12px; }
+.note { margin: 4px 0; color: #5d554a; }
+aside { display: grid; gap: 16px; align-content: start; overflow-y: auto; }
+aside section { padding: 16px; }
+aside ul { margin: 8px 0; padding: 0; list-style: none; }
+aside li, .total { display: flex; justify-content: space-between; gap: 12px; margin: 4px 0; }
+.total { padding-top: 8px; font-weight: 600; border-top: 1px solid #e5ddd0; }
+.status { margin: 6px 0 0; font-weight: 600; text-transform: capitalize; }
+@media (max-width: 720px) {
+  .columns { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  aside { order: -1; max-height: 35dvh; }
+}

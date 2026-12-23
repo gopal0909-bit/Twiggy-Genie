@@ -124,6 +124,10 @@ export async function searchRestaurants(db: Db, someone: User, filters: SearchFi
   const wanted = words(filters.query ?? "");
   const cuisine = filters.cuisine?.trim().toLowerCase();
 
+  // Matching dishes this user must not have. Only the reason is returned, so the
+  // AI can explain an empty result without being offered an unsafe dish.
+  const leftOut = new Map<string, number>();
+
   const results = places
     .filter((place) => !cuisine || place.cuisine.toLowerCase() === cuisine)
     .filter((place) => place.rating >= (min_rating ?? 0))
@@ -131,7 +135,6 @@ export async function searchRestaurants(db: Db, someone: User, filters: SearchFi
       const travel = travelMinutes(place, user);
       const matches = dishes
         .filter((dish) => dish.restaurant_id === place.id)
-        .filter((dish) => dishProblem(user, dish) === null)
         .filter((dish) => !filters.veg_only || dish.veg_type === "veg")
         .filter((dish) => dish.price <= (max_price ?? Infinity))
         .filter((dish) => dish.spice_level >= (min_spice ?? 0))
@@ -140,6 +143,12 @@ export async function searchRestaurants(db: Db, someone: User, filters: SearchFi
         .filter((dish) => {
           const known = words(`${dish.name} ${place.name} ${place.cuisine}`);
           return wanted.every((word) => known.includes(word));
+        })
+        // Last, so that leftOut counts only dishes that match everything else.
+        .filter((dish) => {
+          const problem = dishProblem(user, dish);
+          if (problem) leftOut.set(problem, (leftOut.get(problem) ?? 0) + 1);
+          return problem === null;
         })
         .sort((a, b) => b.rating - a.rating || a.price - b.price);
       return { place, travel, matches };
@@ -150,6 +159,7 @@ export async function searchRestaurants(db: Db, someone: User, filters: SearchFi
   return {
     max_price_used: max_price ?? null,
     matching_dishes: results.reduce((sum, result) => sum + result.matches.length, 0),
+    left_out: [...leftOut].map(([reason, dishes]) => ({ reason, dishes })),
     // Only the best few, so the AI gets a short list it can read quickly.
     restaurants: results.slice(0, MAX_RESTAURANTS).map(({ place, travel, matches }) => ({
       ...restaurantView(place),

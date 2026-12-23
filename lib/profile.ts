@@ -66,7 +66,10 @@ export function checkProfile(input: {
   budget: number | null;
 }): Profile {
   const address = input.address.trim();
-  if (!Object.hasOwn(CITIES, input.city)) {
+  const city = Object.keys(CITIES).find(
+    (name) => name.toLowerCase() === input.city.trim().toLowerCase(),
+  );
+  if (!city) {
     throw new InputError(`Choose a city: ${Object.keys(CITIES).join(", ")}.`);
   }
   if (!address || address.length > 300) {
@@ -82,7 +85,7 @@ export function checkProfile(input: {
     throw new InputError("Budget must be whole rupees between 1 and 100,000.");
   }
   return {
-    city: input.city, address, diet, budget,
+    city, address, diet, budget,
     allergens: toAllergens(input.allergens),
   };
 }
