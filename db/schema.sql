@@ -92,11 +92,11 @@ CREATE TABLE confirmations (
   total              integer NOT NULL CHECK (total > 0), -- must still match
   address            text NOT NULL,    -- the address the user was shown
   needs_second_yes   boolean GENERATED ALWAYS AS (total > 2000) STORED,
-  second_yes_at      timestamptz,
+  first_yes_at       timestamptz, -- set on the second id of a large order
   expires_at         timestamptz NOT NULL,
   used_at            timestamptz,
   UNIQUE (id, user_id),
-  CHECK (used_at IS NULL OR total <= 2000 OR second_yes_at IS NOT NULL)
+  CHECK (used_at IS NULL OR total <= 2000 OR first_yes_at IS NOT NULL)
 );
 
 -- Orders -------------------------------------------------------------------

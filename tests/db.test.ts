@@ -86,6 +86,6 @@ test("above 2,000 rupees a confirmation needs a second yes", async () => {
   await db.query(use, [await newConfirmation(user, 2000)]);
   const big = await newConfirmation(user, 2001);
   await assert.rejects(db.query(use, [big]), /check constraint/);
-  await db.query("UPDATE confirmations SET second_yes_at = now() WHERE id = $1", [big]);
+  await db.query("UPDATE confirmations SET first_yes_at = now() WHERE id = $1", [big]);
   await db.query(use, [big]);
 });

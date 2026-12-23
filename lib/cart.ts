@@ -149,12 +149,14 @@ export async function changeCart(db: Database, someone: User, change: CartChange
   });
 }
 
-export async function clearCart(db: Database, user: User) {
-  await db.transaction(async (tx) => {
-    await tx.query(
-      "UPDATE carts SET restaurant_id = NULL, version = version + 1 WHERE user_id = $1",
-      [user.id],
-    );
-    await tx.query("DELETE FROM cart_items WHERE user_id = $1", [user.id]);
-  });
+// Call this inside a transaction.
+export async function emptyCart(tx: Db, userId: string) {
+  await tx.query(
+    "UPDATE carts SET restaurant_id = NULL, version = version + 1 WHERE user_id = $1",
+    [userId],
+  );
+  await tx.query("DELETE FROM cart_items WHERE user_id = $1", [userId]);
 }
+
+export const clearCart = (db: Database, user: User) =>
+  db.transaction((tx) => emptyCart(tx, user.id));
