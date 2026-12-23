@@ -9,15 +9,25 @@
   "scripts": {
     "db:setup": "node --env-file-if-exists=.env scripts/setup-db.ts",
     "test": "node --test tests/*.test.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:local": "node scripts/local-db.ts"
   },
   "dependencies": {
-    "pg": "^8.23.1"
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^7.1.2"
   }
 }

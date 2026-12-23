@@ -1,10 +1,5 @@
 import { readFile } from "node:fs/promises";
-
-// The one method we need, so the same code works with a hosted Postgres
-// (pg) and the small in-memory Postgres used by the tests (PGlite).
-export interface Db {
-  query(sql: string, params?: unknown[]): Promise<{ rows: any[] }>;
-}
+import type { Db } from "../lib/db.ts";
 
 const dataFile = (name: string) =>
   readFile(new URL(`../data/twiggy_genie_v1/${name}`, import.meta.url), "utf8");
