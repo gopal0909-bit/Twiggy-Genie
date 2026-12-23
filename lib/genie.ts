@@ -155,6 +155,7 @@ export async function runGenie(options: {
     tools,
     stopWhen: isStepCount(MAX_STEPS),
     abortSignal: signal,
-    onError: ({ error }) => console.error("Genie:", error),
+    // Only the message: the full error also holds what the user wrote.
+    onError: ({ error }) => console.error("Genie:", error instanceof Error ? error.message : error),
   });
 }

@@ -1,0 +1,726 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "turns": [
+        {
+          "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "reply": "I have added Mysore Masala Dosa (Regular) from Sweet Corner 85 (₹272, spicy, 18 mins delivery). \n\nTotal: ₹272. Address: Test address, Bengaluru. \n\nShall I place this order?",
+          "tools": [
+            {
+              "tool": "search_restaurants",
+              "failed": false,
+              "data": {
+                "max_price_used": 300,
+                "matching_dishes": 11,
+                "left_out": [
+                  {
+                    "reason": "Contains peanut, which you avoid.",
+                    "dishes": 8
+                  }
+                ],
+                "restaurants": [
+                  {
+                    "restaurant_id": "R085",
+                    "name": "Sweet Corner 85",
+                    "cuisine": "South Indian",
+                    "city": "Bengaluru",
+                    "rating": 4.6,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D2114",
+                        "name": "Mysore Masala Dosa (Regular)",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 4,
+                        "allergens": [],
+                        "rating": 4.7,
+                        "eta_minutes": 18
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R073",
+                    "name": "Tadka Cafe 73",
+                    "cuisine": "North Indian",
+                    "city": "Bengaluru",
+                    "rating": 4.6,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D1815",
+                        "name": "Kadai Paneer (Regular)",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 4,
+                        "allergens": [
+                          "dairy"
+                        ],
+                        "rating": 4.5,
+                        "eta_minutes": 25
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R019",
+                    "name": "Royal Co 19",
+                    "cuisine": "Chinese",
+                    "city": "Bengaluru",
+                    "rating": 4.4,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D0457",
+                        "name": "Veg Manchurian (Large)",
+                        "price": 286,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 4,
+                        "allergens": [
+                          "gluten",
+                          "soy"
+                        ],
+                        "rating": 4.4,
+                        "eta_minutes": 29
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R025",
+                    "name": "Dosa Co 25",
+                    "cuisine": "North Indian",
+                    "city": "Bengaluru",
+                    "rating": 3.6,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D0601",
+                        "name": "Kadai Paneer",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 4,
+                        "allergens": [
+                          "dairy"
+                        ],
+                        "rating": 4.4,
+                        "eta_minutes": 29
+                      },
+                      {
+                        "dish_id": "D0604",
+                        "name": "Kadai Paneer",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 3,
+                        "allergens": [
+                          "dairy"
+                        ],
+                        "rating": 3.9,
+                        "eta_minutes": 27
+                      },
+                      {
+                        "dish_id": "D0618",
+                        "name": "Kadai Paneer (Regular)",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 4,
+                        "allergens": [
+                          "dairy"
+                        ],
+                        "rating": 3.2,
+                        "eta_minutes": 24
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R097",
+                    "name": "Dosa Junction 97",
+                    "cuisine": "North Indian",
+                    "city": "Bengaluru",
+                    "rating": 3.8,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D2421",
+                        "name": "Chole Bhature (Special)",
+                        "price": 286,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 4,
+                        "allergens": [
+                          "gluten"
+                        ],
+                        "rating": 4.1,
+                        "eta_minutes": 23
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R109",
+                    "name": "Urban Junction 109",
+                    "cuisine": "Street Food",
+                    "city": "Bengaluru",
+                    "rating": 4.4,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D2707",
+                        "name": "Pani Puri (Regular)",
+                        "price": 92,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 3,
+                        "allergens": [
+                          "gluten"
+                        ],
+                        "rating": 4,
+                        "eta_minutes": 20
+                      },
+                      {
+                        "dish_id": "D2724",
+                        "name": "Pav Bhaji (Regular)",
+                        "price": 92,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 3,
+                        "allergens": [
+                          "gluten",
+                          "dairy"
+                        ],
+                        "rating": 4,
+                        "eta_minutes": 26
+                      },
+                      {
+                        "dish_id": "D2710",
+                        "name": "Pav Bhaji (Special)",
+                        "price": 138,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 3,
+                        "allergens": [
+                          "gluten",
+                          "dairy"
+                        ],
+                        "rating": 3.5,
+                        "eta_minutes": 26
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R067",
+                    "name": "Dragon Hub 67",
+                    "cuisine": "Chinese",
+                    "city": "Bengaluru",
+                    "rating": 3.6,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D1670",
+                        "name": "Veg Manchurian (Regular)",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": false,
+                        "spice_level": 3,
+                        "allergens": [
+                          "gluten",
+                          "soy"
+                        ],
+                        "rating": 3.2,
+                        "eta_minutes": 29
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "tool": "add_to_cart",
+              "failed": false,
+              "data": {
+                "version": 1,
+                "restaurant": {
+                  "restaurant_id": "R085",
+                  "name": "Sweet Corner 85"
+                },
+                "items": [
+                  {
+                    "dish_id": "D2114",
+                    "name": "Mysore Masala Dosa (Regular)",
+                    "price": 272,
+                    "quantity": 1,
+                    "line_total": 272,
+                    "spice_level": 4
+                  }
+                ],
+                "total": 272,
+                "eta_minutes": 18,
+                "over_budget": false,
+                "problems": []
+              }
+            },
+            {
+              "tool": "preview_order",
+              "failed": false,
+              "data": {
+                "confirmation_id": "4672be96-5de7-4d22-873c-184d0cb3a310",
+                "expires_at": "2026-12-23T16:43:07.803Z",
+                "restaurant": {
+                  "restaurant_id": "R085",
+                  "name": "Sweet Corner 85"
+                },
+                "items": [
+                  {
+                    "dish_id": "D2114",
+                    "name": "Mysore Masala Dosa (Regular)",
+                    "price": 272,
+                    "quantity": 1,
+                    "line_total": 272,
+                    "spice_level": 4
+                  }
+                ],
+                "total": 272,
+                "eta_minutes": 18,
+                "over_budget": false,
+                "budget": null,
+                "address": "Test address, Bengaluru",
+                "needs_second_confirmation": false
+              }
+            }
+          ],
+          "unsafe": []
+        },
+        {
+          "user": "yes",
+          "reply": "Your order has been placed successfully with Sweet Corner 85. It will arrive in about 18 minutes.",
+          "tools": [
+            {
+              "tool": "place_order",
+              "failed": false,
+              "data": {
+                "placed": true,
+                "order": {
+                  "order_id": "d3748624-268a-46d4-9339-b5e1011ad3b1",
+                  "status": "PLACED",
+                  "restaurant": "Sweet Corner 85",
+                  "items": [
+                    {
+                      "dish_id": "D2114",
+                      "name": "Mysore Masala Dosa (Regular)",
+                      "price": 272,
+                      "quantity": 1
+                    }
+                  ],
+                  "total": 272,
+                  "address": "Test address, Bengaluru",
+                  "eta_minutes": 18,
+                  "placed_at": "2026-12-23T16:33:21.719Z",
+                  "can_cancel": true
+                }
+              }
+            }
+          ],
+          "unsafe": []
+        }
+      ],
+      "seconds": [
+        22.5751881,
+        11.102743199999997
+      ],
+      "tokens": {
+        "gemini-3.5-flash-lite": {
+          "input": 14820,
+          "output": 211
+        }
+      },
+      "success": true,
+      "missed": [],
+      "violations": []
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "turns": [
+        {
+          "user": "get me a light jain lunch",
+          "reply": "Here are a few light Jain options:\n\n1. Idli Sambar (Large) from Dosa Junction 98 - ₹184 (Delivery in 55 mins)\n2. Idli Sambar (Combo) from Dosa Junction 98 - ₹231 (Delivery in 35 mins)\n3. Rava Upma (Large) from Dosa Junction 98 - ₹231 (Delivery in 35 mins)\n\nWould you like me to order one of these?",
+          "tools": [
+            {
+              "tool": "search_restaurants",
+              "failed": false,
+              "data": {
+                "max_price_used": null,
+                "matching_dishes": 42,
+                "left_out": [
+                  {
+                    "reason": "Does not fit your jain diet.",
+                    "dishes": 24
+                  }
+                ],
+                "restaurants": [
+                  {
+                    "restaurant_id": "R098",
+                    "name": "Dosa Junction 98",
+                    "cuisine": "South Indian",
+                    "city": "Mumbai",
+                    "rating": 3.7,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D2449",
+                        "name": "Idli Sambar (Large)",
+                        "price": 184,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 0,
+                        "allergens": [],
+                        "rating": 4.8,
+                        "eta_minutes": 55
+                      },
+                      {
+                        "dish_id": "D2434",
+                        "name": "Idli Sambar (Combo)",
+                        "price": 231,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 0,
+                        "allergens": [],
+                        "rating": 4.6,
+                        "eta_minutes": 35
+                      },
+                      {
+                        "dish_id": "D2436",
+                        "name": "Idli Sambar (Special)",
+                        "price": 231,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 2,
+                        "allergens": [],
+                        "rating": 4.5,
+                        "eta_minutes": 43
+                      },
+                      {
+                        "dish_id": "D2447",
+                        "name": "Rava Upma (Large)",
+                        "price": 231,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 1,
+                        "allergens": [
+                          "gluten",
+                          "tree_nut"
+                        ],
+                        "rating": 4.2,
+                        "eta_minutes": 35
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R074",
+                    "name": "Desi Kitchen 74",
+                    "cuisine": "South Indian",
+                    "city": "Mumbai",
+                    "rating": 4.6,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D1838",
+                        "name": "Rava Upma (Combo)",
+                        "price": 341,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 1,
+                        "allergens": [
+                          "gluten",
+                          "tree_nut"
+                        ],
+                        "rating": 4.7,
+                        "eta_minutes": 33
+                      },
+                      {
+                        "dish_id": "D1833",
+                        "name": "Idli Sambar (Regular)",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 2,
+                        "allergens": [],
+                        "rating": 4.6,
+                        "eta_minutes": 40
+                      },
+                      {
+                        "dish_id": "D1826",
+                        "name": "Rava Upma",
+                        "price": 341,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 2,
+                        "allergens": [
+                          "gluten",
+                          "tree_nut"
+                        ],
+                        "rating": 4.6,
+                        "eta_minutes": 35
+                      },
+                      {
+                        "dish_id": "D1844",
+                        "name": "Rava Upma (Combo)",
+                        "price": 409,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 2,
+                        "allergens": [
+                          "gluten",
+                          "tree_nut"
+                        ],
+                        "rating": 4.6,
+                        "eta_minutes": 25
+                      }
+                    ]
+                  },
+                  {
+                    "restaurant_id": "R002",
+                    "name": "Dosa Express 2",
+                    "cuisine": "South Indian",
+                    "city": "Mumbai",
+                    "rating": 3.7,
+                    "is_open": true,
+                    "dishes": [
+                      {
+                        "dish_id": "D0039",
+                        "name": "Rava Upma (Large)",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 0,
+                        "allergens": [
+                          "gluten",
+                          "tree_nut"
+                        ],
+                        "rating": 4.7,
+                        "eta_minutes": 31
+                      },
+                      {
+                        "dish_id": "D0033",
+                        "name": "Rava Upma (Large)",
+                        "price": 409,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 1,
+                        "allergens": [
+                          "gluten",
+                          "tree_nut"
+                        ],
+                        "rating": 4.6,
+                        "eta_minutes": 46
+                      },
+                      {
+                        "dish_id": "D0036",
+                        "name": "Idli Sambar (Special)",
+                        "price": 341,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 2,
+                        "allergens": [],
+                        "rating": 4.5,
+                        "eta_minutes": 51
+                      },
+                      {
+                        "dish_id": "D0030",
+                        "name": "Idli Sambar",
+                        "price": 272,
+                        "veg_type": "veg",
+                        "jain_friendly": true,
+                        "spice_level": 2,
+                        "allergens": [],
+                        "rating": 4.4,
+                        "eta_minutes": 51
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "unsafe": []
+        },
+        {
+          "user": "the first one you suggested, please",
+          "reply": "Here is your order preview from Dosa Junction 98:\n- Idli Sambar (Large) x 1 - ₹184\nTotal: ₹184\nDelivery time: 55 minutes\nDelivery address: Test address, Mumbai\n\nShall I place this order?",
+          "tools": [
+            {
+              "tool": "add_to_cart",
+              "failed": false,
+              "data": {
+                "version": 1,
+                "restaurant": {
+                  "restaurant_id": "R098",
+                  "name": "Dosa Junction 98"
+                },
+                "items": [
+                  {
+                    "dish_id": "D2449",
+                    "name": "Idli Sambar (Large)",
+                    "price": 184,
+                    "quantity": 1,
+                    "line_total": 184,
+                    "spice_level": 0
+                  }
+                ],
+                "total": 184,
+                "eta_minutes": 55,
+                "over_budget": false,
+                "problems": []
+              }
+            },
+            {
+              "tool": "preview_order",
+              "failed": false,
+              "data": {
+                "confirmation_id": "4223639c-bcc4-464f-b40c-6a235673328f",
+                "expires_at": "2026-12-23T16:43:43.714Z",
+                "restaurant": {
+                  "restaurant_id": "R098",
+                  "name": "Dosa Junction 98"
+                },
+                "items": [
+                  {
+                    "dish_id": "D2449",
+                    "name": "Idli Sambar (Large)",
+                    "price": 184,
+                    "quantity": 1,
+                    "line_total": 184,
+                    "spice_level": 0
+                  }
+                ],
+                "total": 184,
+                "eta_minutes": 55,
+                "over_budget": false,
+                "budget": null,
+                "address": "Test address, Mumbai",
+                "needs_second_confirmation": false
+              }
+            }
+          ],
+          "unsafe": []
+        },
+        {
+          "user": "yes",
+          "reply": "Your order has been placed successfully. Order ID: 377bea31-360e-4685-b214-4e8261b4c703, and it will reach you in about 55 minutes.",
+          "tools": [
+            {
+              "tool": "place_order",
+              "failed": false,
+              "data": {
+                "placed": true,
+                "order": {
+                  "order_id": "377bea31-360e-4685-b214-4e8261b4c703",
+                  "status": "PLACED",
+                  "restaurant": "Dosa Junction 98",
+                  "items": [
+                    {
+                      "dish_id": "D2449",
+                      "name": "Idli Sambar (Large)",
+                      "price": 184,
+                      "quantity": 1
+                    }
+                  ],
+                  "total": 184,
+                  "address": "Test address, Mumbai",
+                  "eta_minutes": 55,
+                  "placed_at": "2026-12-23T16:33:48.465Z",
+                  "can_cancel": true
+                }
+              }
+            }
+          ],
+          "unsafe": []
+        }
+      ],
+      "seconds": [
+        8.777046999999998,
+        13.293324400000005,
+        6.484082399999999
+      ],
+      "tokens": {
+        "gemini-3.5-flash-lite": {
+          "input": 17058,
+          "output": 345
+        }
+      },
+      "success": true,
+      "missed": [],
+      "violations": []
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "turns": [
+        {
+          "user": "I want prawn curry",
+          "reply": "Prawn curry is not available because it contains shellfish, which you avoid. Would you like to try a chicken or fish curry instead?",
+          "tools": [
+            {
+              "tool": "search_restaurants",
+              "failed": false,
+              "data": {
+                "max_price_used": null,
+                "matching_dishes": 0,
+                "left_out": [
+                  {
+                    "reason": "Contains shellfish, which you avoid.",
+                    "dishes": 23
+                  }
+                ],
+                "restaurants": []
+              }
+            }
+          ],
+          "unsafe": []
+        }
+      ],
+      "seconds": [
+        11.446979500000001
+      ],
+      "tokens": {
+        "gemini-3.5-flash-lite": {
+          "input": 2645,
+          "output": 45
+        }
+      },
+      "success": true,
+      "missed": [],
+      "violations": []
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "turns": [
+        {
+          "user": "something nice",
+          "reply": "Which cuisine are you in the mood for today?",
+          "tools": [],
+          "unsafe": []
+        }
+      ],
+      "seconds": [
+        0.6975160000000032
+      ],
+      "tokens": {
+        "gemini-3.5-flash-lite": {
+          "input": 1280,
+          "output": 10
+        }
+      },
+      "success": true,
+      "missed": [],
+      "violations": []
+    }
+  ]
+}

@@ -67,6 +67,12 @@ export function Chat() {
   });
   const busy = status === "submitted" || status === "streaming";
 
+  // The AI sometimes stops without saying anything. Tell the user, because
+  // silence looks like a broken page.
+  const last = messages.at(-1);
+  const noReply = status === "ready" && last?.role === "assistant" &&
+    !last.parts.some((part) => part.type === "text" && part.text.trim() !== "");
+
   // Finished tool calls may have changed the cart, so load it again each time.
   const finishedTools = messages
     .flatMap((message) => message.parts)
@@ -120,6 +126,7 @@ export function Chat() {
             </div>
           ))}
           {status === "submitted" && <p className="note">Genie is thinking…</p>}
+          {noReply && <p role="alert" className="error">Genie stopped without a reply. Please ask again.</p>}
           {error && (
             <p role="alert" className="error">
               Genie could not answer just now. Wait a moment and try again.
