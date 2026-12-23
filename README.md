@@ -93,7 +93,7 @@ EVAL_RESULTS
 
 - Travel time is measured from the city centre at 25 km/h, because addresses are not looked up.
 - A restaurant is closed only when the data says `is_open: false`. Opening hours are not enforced.
-- Nothing limits repeated login attempts or how many test tokens are created.
+- Nothing limits how many accounts or test tokens are created, or how much one user chats.
 - Reloading the page clears the chat. The cart and orders are kept.
 
 ## How AI was used

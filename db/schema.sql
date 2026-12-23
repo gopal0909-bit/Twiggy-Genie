@@ -31,6 +31,13 @@ CREATE TABLE access_tokens (
   expires_at timestamptz NOT NULL
 );
 
+-- Wrong passwords, so that guessing can be slowed down.
+CREATE TABLE login_failures (
+  email     text NOT NULL,
+  failed_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX login_failures_idx ON login_failures (email, failed_at);
+
 -- Catalogue ----------------------------------------------------------------
 
 CREATE TABLE restaurants (

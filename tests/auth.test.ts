@@ -32,6 +32,17 @@ test("a wrong password and an unknown email give the same message", async () => 
   await assert.rejects(logIn(db, "nobody@example.com", password), same);
 });
 
+test("ten wrong passwords block that email for a while, even with the right one", async () => {
+  await signUp(db, "target@example.com", password);
+  for (let i = 0; i < 10; i++) {
+    await assert.rejects(logIn(db, "target@example.com", "a wrong guess"), /Wrong email/);
+  }
+  await assert.rejects(logIn(db, "Target@example.com", password), /Too many/);
+  await logIn(db, "asha@example.com", password); // other accounts are not affected
+  await db.query("UPDATE login_failures SET failed_at = now() - interval '16 minutes'");
+  await logIn(db, "target@example.com", password);
+});
+
 test("refuses a used email, a bad email and a short password", async () => {
   await assert.rejects(signUp(db, "ASHA@example.com", password), /already has an account/);
   await assert.rejects(signUp(db, "not-an-email", password), /valid email/);

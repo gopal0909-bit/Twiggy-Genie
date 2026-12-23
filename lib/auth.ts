@@ -61,16 +61,35 @@ export async function signUp(db: Db, emailInput: string, password: string) {
   return rows[0].id as string;
 }
 
-export async function logIn(db: Db, email: string, password: string) {
+const MAX_FAILURES = 10;
+const FAILURE_MINUTES = 15;
+
+export async function logIn(db: Db, emailInput: string, password: string) {
+  const email = cleanEmail(emailInput);
+  // Kept in the database, because the live site runs as many short-lived copies
+  // that don't share memory. Unknown emails are limited too, so the limit
+  // doesn't show which emails have accounts.
+  const recent = await db.query(
+    `SELECT count(*)::int AS failures FROM login_failures
+     WHERE email = $1 AND failed_at > now() - make_interval(mins => $2)`,
+    [email, FAILURE_MINUTES],
+  );
+  if (recent.rows[0].failures >= MAX_FAILURES) {
+    throw new InputError(`Too many wrong passwords. Try again in ${FAILURE_MINUTES} minutes.`);
+  }
   const { rows } = await db.query(
     "SELECT id, password_hash FROM users WHERE email = $1",
-    [cleanEmail(email)],
+    [email],
   );
   const stored: string | null = rows[0]?.password_hash ?? null;
   const matches =
     password.length <= 200 &&
     (await passwordMatches(password, stored ?? (await decoyHash)));
-  if (!stored || !matches) throw new InputError("Wrong email or password.");
+  if (!stored || !matches) {
+    await db.query("INSERT INTO login_failures (email) VALUES ($1)", [email.slice(0, 254)]);
+    throw new InputError("Wrong email or password.");
+  }
+  await db.query("DELETE FROM login_failures WHERE email = $1", [email]);
   return rows[0].id as string;
 }
 
