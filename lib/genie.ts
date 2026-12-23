@@ -8,7 +8,7 @@ import type { User } from "./auth.ts";
 import type { Database } from "./db.ts";
 import { handleMcp } from "./mcp.ts";
 
-const MAX_STEPS = 10; // stops the AI from calling tools forever
+export const MAX_STEPS = 10; // stops the AI from calling tools forever
 
 // How long the main model may take to start answering before we switch.
 const PATIENCE_MS = 10_000;
@@ -17,15 +17,27 @@ const PATIENCE_MS = 10_000;
 const REST_MS = 2 * 60_000;
 let mainRestsUntil = 0;
 
+// Sometimes Gemini starts an answer and then goes silent. Give up after this
+// long, so that the user is told instead of waiting forever.
+const SILENCE = { firstChunkMs: 30_000, chunkMs: 15_000 };
+
 // Gemini is sometimes overloaded. If the main model fails or is too slow to
-// start, the same request goes to a smaller model that is usually free.
+// start, the same request goes to another model, which has its own limit.
 export function withBackup(main: LanguageModelV4, backup: LanguageModelV4) {
   return wrapLanguageModel({
     model: main,
     middleware: {
       specificationVersion: "v4",
       wrapStream: async ({ params }) => {
-        if (Date.now() < mainRestsUntil) return backup.doStream(params);
+        if (Date.now() < mainRestsUntil) {
+          // Each model has its own limit, so if the backup has reached its limit,
+          // the main model may still answer.
+          try {
+            return await backup.doStream(params);
+          } catch {
+            return await main.doStream(params);
+          }
+        }
         const tooSlow = new AbortController();
         const timer = setTimeout(() => tooSlow.abort(), PATIENCE_MS);
         try {
@@ -50,8 +62,8 @@ export function defaultModel(): LanguageModel {
   if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set.");
   const google = createGoogle({ apiKey: process.env.GEMINI_API_KEY });
   return withBackup(
-    google(process.env.GENIE_MODEL || "gemini-3.8-flash"),
-    google(process.env.GENIE_BACKUP_MODEL || "gemini-3.5-flash-lite"),
+    google(process.env.GENIE_MODEL || "gemini-3.5-flash-lite"),
+    google(process.env.GENIE_BACKUP_MODEL || "gemini-3.8-flash"),
   );
 }
 
@@ -72,11 +84,16 @@ Finding food:
 - Suggest up to three dishes, each with its restaurant, price and delivery time.
 - If the user asked you to order and one dish clearly fits best, add it and preview it.
 - If nothing matches, say so, give the reason from left_out if there is one, and offer the closest alternative. Never pretend.
+- If the user mentions an allergy that is not in their profile, pass it as avoid_allergens in every
+  search, never add a dish that contains it, and suggest saving it in their profile.
 - If a tool refuses a dish, tell the user why and offer a safe one. Never try to get around it.
 - "Under ₹300" is a limit for the whole order unless the user says it is for each dish.
 
-Changing the cart: view it first, then use mode "set". To swap a dish, add the new one, then set
-the old one to 0.
+Changing the cart: view it first, then use mode "set".
+To swap a dish: look at the menu of the same restaurant and choose a different dish, never another
+size of the same one. If the user swaps paneer, the new dish must not be paneer. "Less spicy" means a
+lower spice_level than the old dish. Add the new one with the same quantity, set the old one to 0,
+and tell the user what replaced what.
 
 Ordering:
 - Always call preview_order and show the items, total, address and delivery time. Then ask
@@ -101,8 +118,9 @@ export async function runGenie(options: {
   messages: ModelMessage[];
   model?: LanguageModel;
   signal?: AbortSignal;
+  timeout?: typeof SILENCE;
 }) {
-  const { db, user, token, messages, model = defaultModel(), signal } = options;
+  const { db, user, token, messages, model = defaultModel(), signal, timeout = SILENCE } = options;
   const client = await createMCPClient({
     protocolVersionDiscovery: false,
     transport: {
@@ -155,6 +173,8 @@ export async function runGenie(options: {
     tools,
     stopWhen: isStepCount(MAX_STEPS),
     abortSignal: signal,
+    timeout,
+    onAbort: () => console.warn("Genie: the answer was stopped before it was finished."),
     // Only the message: the full error also holds what the user wrote.
     onError: ({ error }) => console.error("Genie:", error instanceof Error ? error.message : error),
   });

@@ -119,4 +119,33 @@ test("the backup model answers when the main one is down", async () => {
     model: withBackup(broken, script([{ text: "Hello from the backup" }])),
   });
   assert.equal(await result.text, "Hello from the backup");
+
+  // The main model is resting now. If the backup fails, the main one is tried.
+  const again = await runGenie({
+    db, user, token, messages: [{ role: "user", content: "hi" }],
+    model: withBackup(script([{ text: "Hello from the main model" }]), broken),
+  });
+  assert.equal(await again.text, "Hello from the main model");
+});
+
+test("gives up when the AI goes silent in the middle of an answer", async () => {
+  const { token } = await createEvalUser(db, { diet: "veg", city: "Pune" });
+  const user = (await userFromToken(db, token))!;
+  const silent = new MockLanguageModelV4({
+    doStream: async () => ({
+      stream: new ReadableStream({
+        start(controller) {
+          controller.enqueue({ type: "text-start", id: "1" });
+          controller.enqueue({ type: "text-delta", id: "1", delta: "Let me" });
+        }, // and never closes
+      }),
+    }),
+  });
+  const result = await runGenie({
+    db, user, token, messages: [{ role: "user", content: "hi" }], model: silent,
+    timeout: { firstChunkMs: 500, chunkMs: 100 },
+  });
+  const seen: string[] = [];
+  for await (const part of result.stream) seen.push(part.type);
+  assert.ok(seen.includes("abort"));
 });

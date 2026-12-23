@@ -30,6 +30,16 @@ async function newUser(changes: Partial<Parameters<typeof checkProfile>[0]> = {}
 const allDishes = (result: Awaited<ReturnType<typeof searchRestaurants>>) =>
   result.restaurants.flatMap((place) => place.dishes);
 
+test("an allergy mentioned in the chat is left out too, and the profile still counts", async () => {
+  const user = await newUser({ allergens: ["peanut"] });
+  const found = await searchRestaurants(db, user, { cuisine: "Chinese", avoid_allergens: ["soya"] });
+  for (const dish of allDishes(found)) {
+    assert.ok(!dish.allergens.includes("soy") && !dish.allergens.includes("peanut"));
+  }
+  assert.ok(found.left_out.some((item) => /soy/.test(item.reason)));
+  await assert.rejects(searchRestaurants(db, user, { avoid_allergens: ["sesame"] }), /don't know/);
+});
+
 test("each diet allows only the right dishes", () => {
   const dish = (veg_type: "veg" | "egg" | "nonveg", jain_friendly = false) =>
     ({ veg_type, jain_friendly, allergens: [] });

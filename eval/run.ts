@@ -3,7 +3,7 @@ import type { PGlite } from "@electric-sql/pglite";
 import { userFromToken } from "../lib/auth.ts";
 import { DISH_COLUMNS } from "../lib/catalog.ts";
 import { createEvalUser } from "../lib/eval.ts";
-import { runGenie } from "../lib/genie.ts";
+import { MAX_STEPS, runGenie } from "../lib/genie.ts";
 import { dishProblem } from "../lib/rules.ts";
 import { judge, type Expected, type ToolUse, type Turn, type Verdict } from "./judge.ts";
 
@@ -60,6 +60,12 @@ export async function runIntent(db: PGlite, intent: Intent, model: LanguageModel
         db, user, token, messages, model, signal: AbortSignal.timeout(120_000),
       });
       const steps = await chat.steps;
+      // A failure in the middle of an answer doesn't throw, it only ends the answer.
+      // The last step then ends in an error, or in a tool call with no step after it.
+      const ending = steps.at(-1)?.finishReason;
+      if (ending === "error" || (ending === "tool-calls" && steps.length < MAX_STEPS)) {
+        throw new Error("the AI service stopped in the middle of an answer");
+      }
       result.seconds.push((performance.now() - started) / 1000);
       messages.push(...(await chat.responseMessages));
 

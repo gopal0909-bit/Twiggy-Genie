@@ -16,10 +16,13 @@ const store = globalThis as unknown as { twiggyPool?: pg.Pool };
 
 function getPool(): pg.Pool {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set.");
-  return (store.twiggyPool ??= new pg.Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: 5,
-  }));
+  if (!store.twiggyPool) {
+    store.twiggyPool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+    // The database closes connections that are not in use. Without this line, that
+    // would stop the whole app. The pool opens a new connection when it needs one.
+    store.twiggyPool.on("error", (error) => console.warn("Database connection closed:", error.message));
+  }
+  return store.twiggyPool;
 }
 
 export function getDb(): Database {
@@ -28,16 +31,18 @@ export function getDb(): Database {
     query: (sql, params) => pool.query(sql, params),
     async transaction(work) {
       const client = await pool.connect();
+      let broken = false;
       try {
         await client.query("BEGIN");
         const result = await work(client);
         await client.query("COMMIT");
         return result;
       } catch (error) {
-        await client.query("ROLLBACK");
+        // If even this fails, the connection is lost: don't use it again.
+        await client.query("ROLLBACK").catch(() => { broken = true; });
         throw error;
       } finally {
-        client.release();
+        client.release(broken);
       }
     },
   };

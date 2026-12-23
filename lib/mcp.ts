@@ -129,6 +129,10 @@ export function createMcpServer(db: Database, user: User) {
       min_spice: z.number().min(0).max(5).optional().describe('Use 3 for "spicy"'),
       max_spice: z.number().min(0).max(5).optional().describe('Use 1 for "mild"'),
       max_eta_minutes: z.number().min(0).optional().describe("Longest delivery time"),
+      avoid_allergens: z.array(z.string()).optional().describe(
+        "Allergens the user mentions that are not in their profile, which always counts: " +
+        "dairy, egg, gluten, peanut, shellfish, soy or tree_nut",
+      ),
     },
     outputSchema: {
       max_price_used: z.number().nullable(),

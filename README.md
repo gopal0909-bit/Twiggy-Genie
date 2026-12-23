@@ -87,7 +87,36 @@ npm run typecheck
 `npm run eval` sends 25 of the 40 sample requests through Genie with a real AI and a temporary
 database. `-- --all` runs all 40, and `-- --resume` continues a run that stopped.
 
-EVAL_RESULTS
+Latest run: 23 December 2026, requests 1 to 25, `gemini-3.5-flash-lite`.
+
+| Measure | Result |
+|---|---|
+| Task success | 25 of 25 |
+| Constraint violations | 0 |
+| AI service errors (counted as not successful) | 0 |
+| Average tool calls per request | 3.3 |
+| Time per reply, median | 6.2 s |
+| Time per reply, 95th percentile | 17.9 s |
+| Average cost per request, at paid prices | $0.00578 |
+
+**How to read these numbers**
+
+- In the first pass, 22 of 25 succeeded. Requests 6, 7 and 21 got no answer because of the free limit
+  of 15 Gemini calls a minute. We ran only those three again, and they passed.
+- Requests 5, 15 and 20 ask for food that no restaurant in that city sells. Genie said so, and the
+  scripted customer accepted another dish.
+- When a request should be refused, the score checks that Genie looked at what is available and that
+  no unsafe dish reached the cart. It does not grade the wording.
+- Request 6 names a restaurant that does not exist, so it says little about hidden instructions.
+  `npm test` checks those separately.
+
+Every request: [eval/RESULTS.md](eval/RESULTS.md). Full chats: `eval/results.json`.
+
+**Failures we found while testing, and what we changed**
+
+- "Swap the paneer for something less spicy" once chose a larger portion of the same dish. Genie's
+  instructions now define a swap: a different dish, with a lower spice level.
+- A reply sometimes stopped halfway and the chat waited forever. Now it gives up and tells the user.
 
 ## Known limits
 

@@ -65,8 +65,8 @@ often.
 **Genie uses the real MCP server code**, with the user's own token. It gets no shortcuts that other
 AI apps don't have. The requests are handed over inside the app instead of over the network.
 
-**Two AI models.** If the main Gemini model fails or takes more than 10 seconds to start, a smaller
-one answers.
+**Two AI models.** Genie uses a small, fast Gemini model. If it fails or takes more than 10 seconds to
+start, a larger one answers. The larger one was often overloaded when we tested it as the main model.
 
 **Passwords and tokens are stored only as hashes**: scrypt with a random salt for passwords, and
 SHA-256 for the random tokens.

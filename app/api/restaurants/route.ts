@@ -17,6 +17,7 @@ export function GET(request: Request) {
       min_spice: number("min_spice"),
       max_spice: number("max_spice"),
       max_eta_minutes: number("max_eta_minutes"),
+      avoid_allergens: text("avoid_allergens")?.split(","),
     }),
   );
 }

@@ -4,6 +4,7 @@
 //   npm run eval -- --all        all 40
 //   npm run eval -- --ids 3,5    only these
 //   npm run eval -- --resume     keep finished results and do the rest
+//   npm run eval -- --resume --ids 9    run 9 again and keep the others
 // It uses a temporary database, so the real one is not touched.
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -23,7 +24,7 @@ const { values: args } = parseArgs({
   options: {
     all: { type: "boolean" }, ids: { type: "string" }, resume: { type: "boolean" },
     model: { type: "string", default: "gemini-3.5-flash-lite" },
-    pause: { type: "string", default: "4" }, // seconds between requests
+    pause: { type: "string", default: "15" }, // seconds between requests, for the free limit
   },
 });
 if (!process.env.GEMINI_API_KEY) throw new Error("Set GEMINI_API_KEY in .env first.");
@@ -42,7 +43,7 @@ let results: Result[] = [];
 if (args.resume) {
   const saved = JSON.parse(await readFile(file("eval/results.json"), "utf8"));
   if (saved.model !== args.model) throw new Error("The saved results used another model.");
-  results = (saved.results as Result[]).filter((item) => !item.error);
+  results = (saved.results as Result[]).filter((item) => !item.error && !ids?.includes(item.id));
 }
 
 let failures = 0; // AI service failures in a row

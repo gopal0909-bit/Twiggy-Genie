@@ -1,4 +1,4 @@
--- Twiggy database, DRAFT for review (Postgres).
+-- Twiggy database (Postgres).
 -- Money is in whole rupees, the same as the dataset and the test contract.
 -- Restaurant and dish columns match the contest dataset (v1).
 
@@ -20,7 +20,7 @@ CREATE TABLE users (
   lng           double precision,
   diet          user_diet NOT NULL DEFAULT 'nonveg',
   allergens     text[] NOT NULL DEFAULT '{}',
-  budget  integer CHECK (budget > 0),
+  budget        integer CHECK (budget > 0),
   created_at    timestamptz NOT NULL DEFAULT now()
 );
 
@@ -114,7 +114,7 @@ CREATE TABLE orders (
   restaurant_id   text NOT NULL REFERENCES restaurants(id),
   confirmation_id uuid NOT NULL UNIQUE, -- one confirmation, at most one order
   status          order_status NOT NULL DEFAULT 'PLACED',
-  total     integer NOT NULL CHECK (total > 0),
+  total           integer NOT NULL CHECK (total > 0),
   address         text NOT NULL,
   eta_minutes     integer NOT NULL,
   placed_at       timestamptz NOT NULL DEFAULT now(),
@@ -129,7 +129,7 @@ CREATE TABLE order_items (
   order_id    uuid NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
   dish_id     text NOT NULL REFERENCES dishes(id),
   name        text NOT NULL,
-  price integer NOT NULL,
+  price       integer NOT NULL,
   quantity    integer NOT NULL CHECK (quantity > 0),
   PRIMARY KEY (order_id, dish_id)
 );

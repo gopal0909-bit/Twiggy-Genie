@@ -1,6 +1,6 @@
 import type { User } from "./auth.ts";
 import type { Db } from "./db.ts";
-import { InputError } from "./profile.ts";
+import { InputError, toAllergens } from "./profile.ts";
 import { dishProblem, type DishFacts } from "./rules.ts";
 
 // Restaurant descriptions are never returned from this file. Some contain
@@ -67,6 +67,7 @@ export interface SearchFilters {
   min_spice?: number;
   max_spice?: number;
   max_eta_minutes?: number;
+  avoid_allergens?: string[]; // on top of the ones in the profile
 }
 
 const checkNumber = (name: string, value?: number) => {
@@ -121,6 +122,11 @@ export async function searchRestaurants(db: Db, someone: User, filters: SearchFi
     )
   ).rows;
 
+  // This can only add allergens. The ones in the profile always count.
+  const eater = {
+    diet: user.diet,
+    allergens: [...user.allergens, ...toAllergens(filters.avoid_allergens ?? [])],
+  };
   const wanted = words(filters.query ?? "");
   const cuisine = filters.cuisine?.trim().toLowerCase();
 
@@ -146,7 +152,7 @@ export async function searchRestaurants(db: Db, someone: User, filters: SearchFi
         })
         // Last, so that leftOut counts only dishes that match everything else.
         .filter((dish) => {
-          const problem = dishProblem(user, dish);
+          const problem = dishProblem(eater, dish);
           if (problem) leftOut.set(problem, (leftOut.get(problem) ?? 0) + 1);
           return problem === null;
         })
